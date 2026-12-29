@@ -1,0 +1,5 @@
+[
+  {"sku":"DEMO-60","kind":"浴室柜","width_mm":600,"mount":"壁挂","basin":"一体陶瓷盆","finish":"橡木色","source":"模拟目录第 1 页"},
+  {"sku":"DEMO-80","kind":"浴室柜","width_mm":800,"mount":"落地","basin":"一体陶瓷盆","finish":"白色","source":"模拟目录第 2 页"},
+  {"sku":"DEMO-S","kind":"独立台上盆","width_mm":600,"mount":null,"basin":"陶瓷","finish":"白色","source":"模拟目录第 3 页"}
+]

@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FDE 实训 01 · 客户初筛</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f3;color:#163739;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}header{background:#113d3d;color:#fff}main,.head{max-width:1020px;margin:auto;padding:24px 28px}.head,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.mark,.mono{font:600 13px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.08em}.mark{color:#b9e4cc}.tag{padding:3px 10px;background:#e2ede5;color:#135549;border-radius:6px;font-size:13px}h1{font-size:clamp(24px,4vw,36px);line-height:1.3;margin:10px 0}h2{font-size:21px;margin:0 0 6px}p{margin:6px 0 14px}.sub,small{color:#506c6b;font-size:14px}button,textarea{font:inherit;color:inherit}button{cursor:pointer;padding:10px 16px;background:white;border:1px solid #bbcfc8;font-weight:600;border-radius:9px;transition:.12s}button.primary{background:#10675a;border-color:#10675a;color:white}button:disabled{opacity:.45;cursor:default}button:not(:disabled):hover{border-color:#147663;box-shadow:0 2px 5px #143d3320}button.primary:hover{background:#054f43}button.link{padding:5px 0;background:none;border:none;font-size:14px;color:#536965;text-decoration:underline}nav{display:flex;gap:25px;overflow:auto;border-bottom:1px solid #d6e2da;margin:22px 0}nav button{padding:10px 2px;border:none;background:none;border-radius:0;white-space:nowrap;border-bottom:3px solid transparent;font-size:15px}nav button[aria-current=true]{border-color:#14735f;color:#0b6959}button:focus-visible,textarea:focus-visible{outline:3px solid #da9951;outline-offset:2px}.box{background:white;padding:25px;border:1px solid #dce5dd;border-radius:15px;margin:15px 0}.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;font-size:14px;color:#415c5b}.guide b{font-size:16px;display:block;color:#134f49;margin-bottom:3px}.guide div{border-left:3px solid #86b9a8;padding-left:12px}.guide div:nth-child(2){border-color:#cf9f57}.guide div:nth-child(3){border-color:#92a5b6}.progress{display:flex;gap:6px;margin:20px 0 12px}.progress button{padding:7px 0;flex:1;font:600 14px/1.4 ui-monospace,monospace;background:transparent;border-color:#d0dad4}.progress .done{background:#d4eadd;border-color:#d4eadd}.progress .active{background:#174846;color:white;border-color:#174846}.excerpt{font:500 clamp(19px,2.9vw,25px)/1.55 Georgia,serif;min-height:120px;margin:20px 0 12px;color:#173b3d;overflow-wrap:anywhere}.choices{display:flex;gap:10px;margin:22px 0 8px}.choices button{flex:1;padding:14px 4px;background:#f3f8f4}.choices button.sel{background:#0f6257;color:white}summary{cursor:pointer;font-weight:600;font-size:15px}details{margin:10px 0}textarea{width:100%;padding:13px;font:14px/1.65 ui-monospace,monospace;resize:vertical;border-radius:8px;border:1px solid #aabfb9;background:#f9fbfa}.small{font-size:14px;padding:8px 12px}.warn{color:#994006;white-space:pre-wrap}.ok{color:#096651}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}td,th{padding:11px 9px;text-align:left;border-bottom:1px solid #d6e2da}th{background:#edf4ef}article{border-top:1px solid #e0e8e0;padding:12px 0}article p{margin:4px 0}.quote{color:#395957;font:17px/1.45 Georgia,serif}.note{background:#edf3ed;padding:15px 18px;border-radius:10px;font-size:14px}.badge{color:#9c4a10;font-weight:700}.foot{padding:10px 0 15px}.mono{color:#146757}ol{padding-left:1.4em}li{margin:9px 0}code{word-break:break-all}[hidden]{display:none!important}
+@media(max-width:620px){main,.head{padding:16px}.guide{grid-template-columns:1fr;gap:8px}.guide b{display:inline;margin-right:7px}.box{padding:16px}.progress{gap:3px}.progress button{font-size:12px}.excerpt{min-height:0}nav{gap:12px}nav button{font-size:14px}.choices{gap:6px}.choices button{font-size:15px}.row{gap:7px}.head{font-size:13px}}@media print{header,nav,button,.foot,#filter{display:none}main{padding:0}article{break-inside:avoid}.box{border:none}details{display:block}}
+</style>
+<header><div class="head"><b class="mark">FDE &nbsp; / &nbsp; FIELD NOTES &nbsp; 01</b><span>业务判断与模型评估</span></div></header>
+<main>
+<div class="row"><h1>哪几家企业值得继续跟进？</h1><span class="tag">12 条虚构资料 · 约 15 分钟</span></div>
+<p class="sub">你在帮一家浴室柜工厂筛选线索。先按团队约定独立判断，再与关键词规则和可选的 AI 结果对照。页面离线运行，不会自动调用模型。</p>
+<nav><button id="tab0">01　人工初筛</button><button id="tab1">02　对照 AI</button><button id="tab2">03　复盘与开发</button></nav>
+<section id="p0">
+<div class="guide"><div><b>保留</b>有明确证据销售、经销或进口带储物柜的浴室洗手台（浴室柜）。</div><div><b>待核</b>信息不足或业务关系不明。提到卫浴、展示案例或网页打不开都不能直接排除。</div><div><b>排除</b>明确只做其他产品或服务，或已明确停止该业务且无库存。</div></div>
+<div class="progress" id="progress"></div>
+<div class="box">
+<div class="row"><span class="mono" id="cid"></span><small id="count"></small></div>
+<div class="excerpt" id="excerpt" lang="en"></div>
+<details id="trans"><summary>查看中文释义</summary><p id="chinese"></p></details>
+<div class="choices" id="choices"></div>
+<div class="row"><span class="sub">选完自动跳至下一条，点击编号可改选。</span><button class="link" id="prev">返回上一条</button></div>
+</div>
+<div class="row"><small id="tip"></small><button class="primary" id="next">下一步　对照 AI →</button></div>
+</section>
+<section id="p1" hidden>
+<div class="box"><h2>用同一批资料测试一个模型</h2><p>把下方任务复制到一个新对话中，粘贴模型返回的 JSON。任务只含业务标准和虚构原文，未附参考标签。也可以跳过，先比较你和关键词规则。</p>
+<textarea rows="6" id="prompt" aria-label="供复制的评估任务" readonly></textarea><div class="row"><button class="small" id="copy">复制完整任务</button><small id="copymsg"></small></div></div>
+<div class="box"><h2>粘贴模型的回答</h2><p class="sub">需要 12 条记录。系统检查编号、分类和引文是否出现在原文中。引文能否证明结论仍需你判断。</p>
+<textarea id="paste" rows="5" aria-label="模型返回的 JSON" placeholder='[{"id":1,"label":"待核","quote":"..."}]'></textarea><div class="warn" role="alert" id="error"></div><div class="row"><button id="skip" class="link">跳过 AI，只看人工与规则</button><button class="primary" id="score">检查并查看报告 →</button></div></div>
+</section>
+<section id="p2" hidden>
+<div class="box"><h2>先看哪些客户可能被错过</h2>
+<p class="sub">关键词规则只看是否出现 vanity 或 vanities，出现就保留，其余全部排除。参考答案按本练习口径制定。样本很小，不代表真实业务表现。</p>
+<div id="summary" class="table"></div>
+<p class="sub">误排指把应保留的企业直接排除。误留指把应排除或待核的企业直接保留。待核总数体现需要人工再查的工作量。各列不能相加。</p>
+<div class="note" id="nextquestion"></div>
+<details><summary>打开复盘提示</summary><p>先看误排，再检查误留与待核。模型引用正确的文字，也可能误解否定、历史信息或交易关系。如果全部待核就能避免误排，销售人员的工作量会怎样变化？</p></details>
+</div>
+<div class="box"><div class="row"><h2>逐条查错</h2><label id="filter"><input type="checkbox" id="wrong" checked> 只看有分歧的记录</label></div><div id="items"></div></div>
+<div class="box"><h2>下一步 · 用 TypeScript 重做评估</h2>
+<ol><li>下载练习数据。用 <code>input</code> 作为模型输入，<code>reference</code> 只交给评分程序。不要把整份文件传给模型做分类。</li>
+<li>写一个纯函数 <code>evaluate(reference, predictions)</code>，复现上表。先手算一条误排和一条待核，再让 AI 帮写测试。</li>
+<li>给预测数据加入缺失编号、重复编号和虚构引文。程序要能报告异常，不能悄悄忽略。比较关键词规则和一次模型调用，逐条检查失误。</li>
+<li>找业务人员确认筛选标准。换一批未用来调试的公开样本，测量人工复核时间、误排和待核量。试用时保留人工决定权。</li></ol>
+<div class="row"><button id="save" class="primary">下载 JSON 练习数据</button><button id="back" class="small">重新对照模型</button></div></div>
+</section>
+<div class="row foot"><small id="local">进度仅保存在本机浏览器中。</small><button class="link" id="reset">清空本轮结果</button></div>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s), labels=['保留','待核','排除'];
+const cases=[
+["Our dealers can order the new 600 mm bathroom vanity with two soft-close drawers. Trade prices available on request.","经销商可订购新款 600 毫米浴室柜，配两个缓冲抽屉。批发价请咨询。",0,"产品可订购，带抽屉，销售关系明确。"],
+["We install bathroom vanities purchased by homeowners. We provide labor only and do not sell or supply any fixtures.","我们安装业主自己购买的浴室柜。仅提供人工，不销售或供应任何卫浴产品。",2,"虽然提到浴室柜，但明确只提供安装服务。"],
+["Discover our collection of bathroom furniture. The full trade catalog is available to registered partners.","欢迎了解我们的浴室家具系列。注册合作伙伴可查看完整批发目录。",1,"家具大类不能证明具体销售浴室柜。可以再查具体产品页。"],
+["We import wall-hung cabinets with integrated washbasins and sell them to plumbing retailers across the country.","我们进口带一体洗手盆的壁挂柜，并销售给全国各地的卫浴零售商。",0,"没有出现 vanity，产品描述和进口销售关系仍然充分。"],
+["Our entire range consists of freestanding bathtubs, shower screens and spare parts. No furniture is supplied.","我们的全部产品为独立浴缸、淋浴隔断及配件，不供应家具。",2,"限定了全部品类，并明确不供应家具。"],
+["Project gallery: The oak vanity in this hotel suite was selected by the architect. See more of our work below.","项目展示。酒店套房中的橡木浴室柜由建筑师选定。下方有更多作品。",1,"只确认项目里出现了产品，尚不确定公司是否销售或进口。"],
+["In stock for wholesale orders: floor-standing washbasin units with a ceramic sink, storage cabinet and adjustable shelves.","批发订单有现货。落地式洗手台组合，配陶瓷盆、储物柜和可调节搁板。",0,"供货方式与产品构成明确，关键词规则会漏掉同义表达。"],
+["We discontinued our bathroom vanity line in 2023. All remaining stock has been sold. Today we sell shower doors only.","我们于 2023 年停止经营浴室柜，库存已售罄。目前只销售淋浴门。",2,"历史经营记录不能代表当前业务。"],
+["The requested product page is temporarily unavailable. Please try again later.","产品页暂时无法访问，请稍后重试。",1,"网页访问失败只代表缺少证据。应重试或换来源。"],
+["We sell only vanity mirrors and lighting for dressing rooms. Our catalog contains no cabinets or sinks.","我们只销售更衣室用的梳妆镜及灯具。目录中没有柜子或洗手盆。",2,"vanity 在这里修饰镜子，且明确没有柜子。"],
+["Our wholesale division supplies bathroom vanities to local showrooms. Choose a double-basin cabinet or a compact single-drawer model.","批发部门为本地展厅供应浴室柜，可选双盆柜或紧凑型单抽屉款。",0,"明确向展厅供应相关产品。"],
+["Seeking new suppliers of bathroom vanities for a possible launch next year. Assortment and orders are still under review.","为明年可能推出的浴室柜系列寻找新供应商，选品与订单仍在评估中。",1,"按本次约定，采购意向尚不能证明已销售或进口。现实中应询问业务方是否另列为高优先级商机。"]
+].map(([text,zh,y,why],i)=>({id:i+1,text,zh,ref:labels[y],why}));
+const rule=cases.map(c=>/\bvanit(?:y|ies)\b/i.test(c.text)?labels[0]:labels[2]);
+const input=cases.map(({id,text})=>({id,text})),key='fde01-bath-v1';
+let answers=Array(cases.length).fill(''),idx=0,model=null;
+function localErr(){$('local').textContent='本机未开启存储，本轮进度只在当前页面有效。'}
+try{const x=JSON.parse(localStorage.getItem(key)||'null');if(x&&Array.isArray(x.answers)&&x.answers.length===12&&x.answers.every(s=>!s||labels.includes(s))){answers=x.answers;idx=Math.max(0,answers.indexOf(''));if(x.model)model=parse(JSON.stringify(x.model))}}catch{localErr()}
+function persist(){try{localStorage.setItem(key,JSON.stringify({answers,model}))}catch{localErr()}}
+function node(tag,txt,cls=''){const n=document.createElement(tag);n.textContent=txt;n.className=cls;return n}
+function show(k){if(k&&!answers.every(Boolean))return;for(let j=0;j<3;j++){$('p'+j).hidden=j!==k;$('tab'+j).setAttribute('aria-current',j===k?'true':'false')}if(k===2)report();window.scrollTo(0,0)}
+function draw(){
+ const c=cases[idx],done=answers.filter(Boolean).length;
+ $('cid').textContent='CASE / '+String(c.id).padStart(2,'0');$('count').textContent='已判断 '+done+' / 12';$('excerpt').textContent=c.text;$('trans').open=false;$('chinese').textContent=c.zh;
+ $('progress').replaceChildren(...cases.map((v,i)=>{const b=node('button',v.id,idx===i?'active':answers[i]?'done':'');b.setAttribute('aria-label','第'+v.id+'条 '+(answers[i]||'未选'));b.onclick=()=>{idx=i;draw()};return b}));
+ $('choices').replaceChildren(...labels.map(s=>{const b=node('button',s,answers[idx]===s?'sel':'');b.onclick=()=>{answers[idx]=s;persist();const n=answers.findIndex((v,i)=>!v&&i>idx);idx=n>=0?n:answers.includes('')?answers.indexOf(''):idx;draw()};return b}));
+ for(const id of ['next','tab1','tab2'])$(id).disabled=done<12;
+ $('prev').disabled=!idx;$('tip').textContent=done<12?'完成全部判断后即可对照结果。':'已完成。可以跳过 AI，直接进入复盘。';
+}
+$('prompt').value='请根据以下虚构网站片段，逐条判断是否值得跟进。仅使用每条原文。保留＝有明确证据销售、经销或进口带储物柜的浴室洗手台（浴室柜）。排除＝明确只做其他产品或服务，或已明确停止该业务且无库存。待核＝证据不足或业务关系不明。只返回 JSON 数组，12 条记录，每条包含 id（原编号，整数）、label（保留、待核、排除三选一）、quote（支持结论的连续英文原文，不能改写或用省略号，缺信息时引用最相关的原句）。不要附加解释。\n'+JSON.stringify(input,null,2);
+function parse(src){
+ const v=JSON.parse(src.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''));
+ if(!Array.isArray(v)||v.length!==12)throw Error('请提供含 12 条记录的 JSON 数组。');
+ const out=[];
+ for(const r of v){if(!r||!Number.isInteger(r.id)||r.id<1||r.id>12||out[r.id-1])throw Error('编号须为 1 至 12 的整数，且不得重复。');
+ if(!labels.includes(r.label)||typeof r.quote!=='string'||!r.quote.trim())throw Error('请检查第 '+r.id+' 条的分类与引文。');
+ out[r.id-1]={id:r.id,label:r.label,quote:r.quote.trim()}}
+ return out
+}
+function stats(a){let match=0,lost=0,extra=0,review=0;cases.forEach((c,i)=>{match+=+(c.ref===a[i]);lost+=+(c.ref===labels[0]&&a[i]===labels[2]);extra+=+(c.ref!==labels[0]&&a[i]===labels[0]);review+=+(a[i]===labels[1])});return [match+' / 12',lost,extra,review]}
+function quoteOK(i){return !model||cases[i].text.includes(model[i].quote)}
+function report(){
+ const table=node('table',''),a=[['方法','与参考一致','误排','误留','待核总数'],['人工',...stats(answers)],['关键词',...stats(rule)]];
+ if(model)a.push(['AI',...stats(model.map(r=>r.label))]);
+ a.forEach((row,i)=>{const tr=node('tr','');row.forEach(x=>tr.append(node(i?'td':'th',x)));table.append(tr)});$('summary').replaceChildren(table);
+ $('nextquestion').textContent=(model?'AI 引文可在原文中找到的有 '+cases.filter((c,i)=>quoteOK(i)).length+' 条。':'本轮未加入 AI 结果。')+'如果销售愿意多看几条线索，也不想错过真正的买家，你会先改哪条规则？';
+ $('items').replaceChildren();
+ cases.forEach((c,i)=>{const diff=answers[i]!==c.ref||rule[i]!==c.ref||(model&&(model[i].label!==c.ref||!quoteOK(i)));if($('wrong').checked&&!diff)return;
+ const el=node('article','');el.append(node('b',String(i+1).padStart(2,'0')+'　参考 '+c.ref+'　·　你 '+answers[i]+'　·　关键词 '+rule[i]+(model?'　·　AI '+model[i].label:'')),node('p',c.text,'quote'),node('p',c.why));if(model)el.append(node('p',(quoteOK(i)?'AI 引文　':'引文与原文不符　')+model[i].quote,quoteOK(i)?'sub':'badge'));$('items').append(el)})
+}
+for(let j=0;j<3;j++)$('tab'+j).onclick=()=>show(j);
+$('prev').onclick=()=>{if(idx>0){idx--;draw()}};$('next').onclick=$('back').onclick=()=>show(1);
+$('wrong').onchange=report;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);$('copymsg').textContent='已复制。请粘贴到新对话。'}catch{$('prompt').select();$('copymsg').textContent='已选中内容，请用 ⌘C 或 Ctrl+C 复制。'}};
+$('score').onclick=()=>{try{model=parse($('paste').value);$('error').textContent='';persist();show(2)}catch(e){$('error').textContent=e instanceof SyntaxError?'无法解析，请仅粘贴 JSON 数组。':e.message}};
+$('skip').onclick=()=>{model=null;persist();show(2)};
+$('save').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({synthetic:true,input,reference:cases.map(({id,ref,why})=>({id,label:ref,reason:why})),human:answers.map((label,i)=>({id:i+1,label})),keyword:rule.map((label,i)=>({id:i+1,label})),model},null,2)],{type:'application/json'}));a.href=u;a.download='fde-01-cases.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+$('reset').onclick=()=>{if(confirm('清空本轮人工和模型判断？已下载的数据不会受影响。')){answers.fill('');model=null;idx=0;$('paste').value='';$('error').textContent='';$('copymsg').textContent='';persist();draw();show(0)}};
+if(model)$('paste').value=JSON.stringify(model,null,2);draw();show(0);
+</script></html>
